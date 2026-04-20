@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Painel | PyLinktree{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<main class="dashboard-layout">
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow">Painel</span>
+                <h1>Olá, @{{ user.username }}</h1>
+            </div>
+            <a class="button secondary" href="{{ url_for('public.profile', username=user.username) }}" target="_blank">Ver página</a>
+        </div>
+
+        <form method="post" action="{{ url_for('dashboard.update_profile') }}" enctype="multipart/form-data" class="stack-form">
+            <h2>Personalização</h2>
+            <label>Título da página
+                <input type="text" name="page_title" value="{{ user.page_title }}" maxlength="80" required>
+            </label>
+            <label>Descrição curta
+                <textarea name="bio" rows="3" maxlength="255">{{ user.bio }}</textarea>
+            </label>
+            <label>Plano de fundo
+                <select name="background_style">
+                    {% for value, label in background_options.items() %}
+                        <option value="{{ value }}" {% if user.background_style == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Cor de destaque
+                <input type="color" name="accent_color" value="{{ user.accent_color }}">
+            </label>
+            <label>Logo
+                <input type="file" name="logo" accept=".png,.jpg,.jpeg,.gif,.webp">
+            </label>
+            <button class="button primary" type="submit">Salvar perfil</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Novo link</h2>
+        <form method="post" action="{{ url_for('dashboard.add_link') }}" class="stack-form">
+            <label>Título
+                <input type="text" name="title" placeholder="Meu portfólio" maxlength="80" required>
+            </label>
+            <label>URL
+                <input type="text" name="url" placeholder="https://meusite.com" maxlength="255" required>
+            </label>
+            <button class="button primary" type="submit">Adicionar link</button>
+        </form>
+
+        <div class="links-list">
+            {% for link in user.links %}
+                <article class="link-row {% if not link.is_active %}is-inactive{% endif %}">
+                    <div>
+                        <strong>{{ link.title }}</strong>
+                        <p>{{ link.url }}</p>
+                    </div>
+                    <div class="link-actions">
+                        <form method="post" action="{{ url_for('dashboard.toggle_link', link_id=link.id) }}">
+                            <button class="button tertiary" type="submit">
+                                {% if link.is_active %}Ocultar{% else %}Publicar{% endif %}
+                            </button>
+                        </form>
+                        <form method="post" action="{{ url_for('dashboard.delete_link', link_id=link.id) }}">
+                            <button class="button tertiary danger" type="submit">Excluir</button>
+                        </form>
+                    </div>
+                </article>
+            {% else %}
+                <p class="empty-state">Nenhum link cadastrado ainda.</p>
+            {% endfor %}
+        </div>
+
+        <a class="text-link" href="{{ url_for('auth.logout') }}">Sair</a>
+    </section>
+</main>
+{% endblock %}

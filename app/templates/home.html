@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}PyLinktree{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+<main class="landing-shell">
+    <section class="hero-card">
+        <span class="eyebrow">Flask + Jinja</span>
+        <h1>Monte sua página de links com identidade própria.</h1>
+        <p>Cadastre sua conta, publique links, troque o fundo, ajuste o título e faça upload da sua logo.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{{ url_for('auth.register') }}">Criar conta</a>
+            <a class="button secondary" href="{{ url_for('auth.login') }}">Entrar</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

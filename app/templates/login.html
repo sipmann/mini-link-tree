@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar | PyLinktree{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <form class="panel form-panel" method="post">
+        <h1>Entrar</h1>
+        <label>E-mail
+            <input type="email" name="email" placeholder="voce@exemplo.com" required>
+        </label>
+        <label>Senha
+            <input type="password" name="password" placeholder="Sua senha" required>
+        </label>
+        <button class="button primary" type="submit">Acessar painel</button>
+        <p class="form-footnote">Ainda não tem conta? <a href="{{ url_for('auth.register') }}">Criar agora</a></p>
+    </form>
+</main>
+{% endblock %}
