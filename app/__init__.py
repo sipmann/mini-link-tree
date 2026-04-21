@@ -22,8 +22,9 @@ def create_app() -> Flask:
 
     db.init_app(app)
 
-    from . import auth, dashboard, public
+    from . import auth, dashboard, public, admin
 
+    app.register_blueprint(admin.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(dashboard.bp)
     app.register_blueprint(public.bp)

@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}Painel Admin{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap');
+
+  .admin-page {
+    margin: 0;
+    background: #0f1117;
+    min-height: 100vh;
+    color: #e2e8f0;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .adm {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* ── Header ── */
+  .adm-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .adm-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .adm-badge {
+    background: #6c63ff;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* ── Grid ── */
+  .adm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .adm-card {
+    background: #1a1d27;
+    border: 1px solid #2a2d3e;
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .adm-card:hover {
+    transform: translateY(-3px);
+    border-color: #6c63ff;
+  }
+  .adm-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--c, #6c63ff);
+    border-radius: 14px 14px 0 0;
+  }
+  .adm-card.purple { --c: #6c63ff; }
+  .adm-card.green  { --c: #43e97b; }
+  .adm-card.pink   { --c: #ff6584; }
+  .adm-card.blue   { --c: #38bdf8; }
+  .adm-card.orange { --c: #fb923c; }
+
+  .adm-icon  { font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .adm-val   {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .adm-lbl {
+    font-size: 0.72rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* ── Tabela ── */
+  .adm-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .adm-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2a2d3e;
+  }
+
+  .adm-table-wrap {
+    background: #1a1d27;
+    border: 1px solid #2a2d3e;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .adm-table thead tr { background: #13151f; }
+  .adm-table th {
+    padding: 0.8rem 1.2rem;
+    text-align: left;
+    color: #64748b;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    border-bottom: 1px solid #2a2d3e;
+  }
+  .adm-table td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid #1e2130;
+    vertical-align: middle;
+  }
+  .adm-table tbody tr:last-child td { border-bottom: none; }
+  .adm-table tbody tr:hover td { background: rgba(108,99,255,0.04); }
+
+  .adm-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, #ff6584);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .adm-user { display: flex; align-items: center; }
+  .adm-user small { display: block; color: #64748b; font-size: 0.73rem; }
+
+  .adm-tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .adm-tag.yes {
+    background: rgba(67,233,123,0.1);
+    color: #43e97b;
+    border: 1px solid rgba(67,233,123,0.2);
+  }
+  .adm-tag.no {
+    background: rgba(100,116,139,0.1);
+    color: #64748b;
+    border: 1px solid rgba(100,116,139,0.15);
+  }
+
+  .adm-links { color: #64748b; }
+  .adm-links strong { color: #e2e8f0; }
+
+  @media (max-width: 600px) {
+    .adm-table th:nth-child(3),
+    .adm-table td:nth-child(3) { display: none; }
+    .adm-val { font-size: 1.7rem; }
+  }
+</style>
+
+<div class="adm">
+
+  <div class="adm-header">
+    <h1>Painel Admin</h1>
+    <span class="adm-badge">restrito</span>
+  </div>
+
+  <div class="adm-grid">
+    <div class="adm-card purple">
+      <div class="adm-icon">👥</div>
+      <div class="adm-val">{{ stats.total_users }}</div>
+      <div class="adm-lbl">Total de Usuários</div>
+    </div>
+    <div class="adm-card green">
+      <div class="adm-icon">👤</div>
+      <div class="adm-val">{{ stats.regular_users }}</div>
+      <div class="adm-lbl">Usuários Comuns</div>
+    </div>
+    <div class="adm-card pink">
+      <div class="adm-icon">🔑</div>
+      <div class="adm-val">{{ stats.admin_users }}</div>
+      <div class="adm-lbl">Administradores</div>
+    </div>
+    <div class="adm-card blue">
+      <div class="adm-icon">🔗</div>
+      <div class="adm-val">{{ stats.total_links }}</div>
+      <div class="adm-lbl">Links Cadastrados</div>
+    </div>
+    <div class="adm-card orange">
+      <div class="adm-icon">✅</div>
+      <div class="adm-val">{{ stats.active_links }}</div>
+      <div class="adm-lbl">Links Ativos</div>
+    </div>
+  </div>
+
+  <div class="adm-section-title">Usuários recentes</div>
+
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>Usuário</th>
+          <th>Links</th>
+          <th>Admin</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in recent_users %}
+        <tr>
+          <td>
+            <div class="adm-user">
+              <div class="adm-avatar">{{ user.username[0].upper() }}</div>
+              <div>
+                <strong>{{ user.username }}</strong>
+                <small>{{ user.email }}</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="adm-links">🔗 <strong>{{ user.links | length }}</strong></span>
+          </td>
+          <td>
+            {% if user.is_admin %}
+              <span class="adm-tag yes">Sim</span>
+            {% else %}
+              <span class="adm-tag no">Não</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" style="text-align:center;color:#64748b;padding:2rem;">
+            Nenhum usuário encontrado.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

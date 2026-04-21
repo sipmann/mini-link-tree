@@ -11,6 +11,7 @@ class User(db.Model):
     background_style = db.Column(db.String(30), nullable=False, default="sunset")
     accent_color = db.Column(db.String(7), nullable=False, default="#ffffff")
     logo_filename = db.Column(db.String(255), nullable=True)
+    is_admin = db.Column(db.Boolean, nullable=False, default=False)
 
     links = db.relationship(
         "Link",
