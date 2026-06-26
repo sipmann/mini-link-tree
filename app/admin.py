@@ -16,12 +16,12 @@ def admin_required(f):
         user_id = session.get("user_id")
         if not user_id:
             flash("Faça login para continuar.", "warning")
-            return redirect(url_for("login"))  # ajuste para o nome da sua rota de login
+            return redirect(url_for("auth.login"))
 
         user = User.query.get(user_id)
         if not user or not user.is_admin:
             flash("Acesso restrito a administradores.", "danger")
-            return redirect(url_for("dashboard.index"))  # ajuste para a rota home do seu app
+            return redirect(url_for("dashboard.index"))
 
         return f(*args, **kwargs)
     return decorated

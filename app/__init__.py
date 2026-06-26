@@ -5,7 +5,7 @@ from flask import Flask
 from .extensions import db
 
 
-def create_app() -> Flask:
+def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__, instance_relative_config=True)
 
     os.makedirs(app.instance_path, exist_ok=True)
@@ -17,6 +17,9 @@ def create_app() -> Flask:
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
         UPLOAD_FOLDER=os.path.join(app.static_folder, "uploads"),
     )
+
+    if test_config is not None:
+        app.config.update(test_config)
 
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 

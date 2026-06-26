@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 instance/
 app/static/uploads/
+.tmp/
+.pytest_cache/
+pytest-cache-files-*/
